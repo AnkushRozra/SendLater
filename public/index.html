@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SendLater</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>SendLater</h1>
+    <span id="status" class="badge">Connecting…</span>
+  </header>
+
+  <main>
+    <section id="login" class="card hidden">
+      <h2>Link your WhatsApp</h2>
+      <p>On your phone: WhatsApp → Settings → Linked devices → Link a device, then scan this code.</p>
+      <img id="qr" alt="WhatsApp login QR code" />
+    </section>
+
+    <section id="composer" class="card hidden">
+      <h2>Schedule a message</h2>
+      <form id="form">
+        <label>Recipients</label>
+        <input id="search" type="search" placeholder="Search contacts and groups…" autocomplete="off" />
+        <div id="contacts" class="contacts"></div>
+        <div class="row">
+          <input id="number" type="tel" placeholder="Or add a number with country code, e.g. 919876543210" />
+          <button type="button" id="addNumber" class="secondary">Add</button>
+        </div>
+        <div id="selected" class="chips"></div>
+
+        <label for="text">Message</label>
+        <textarea id="text" rows="4" required placeholder="Type your message…"></textarea>
+
+        <label for="sendAt">Send at</label>
+        <input id="sendAt" type="datetime-local" required />
+
+        <button type="submit">Schedule</button>
+        <p id="formMsg" class="formMsg"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>Scheduled messages</h2>
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="sent">Sent</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+      <div id="messages"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
